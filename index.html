@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carreras Law Firm</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+:root{--azul:#0B3CC1;--cream:#FAF0EA;--black:#0A0A0A;--white:#FFF;--gray-400:#9CA3AF;--gray-600:#4B5563}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Manrope',sans-serif;background:var(--cream);color:var(--black);-webkit-font-smoothing:antialiased}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid rgba(11,60,193,.1)}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--azul);text-transform:uppercase}
+.hero{padding:120px 0 80px;text-align:center}
+.hero-tag{display:inline-block;background:var(--azul);color:var(--white);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.03em;max-width:800px;margin:0 auto 24px}
+.hero h1 span{color:var(--azul)}
+.hero p{font-size:18px;line-height:1.6;color:var(--gray-600);max-width:560px;margin:0 auto 40px}
+.btn-primary{display:inline-block;background:var(--azul);color:var(--white);font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;padding:16px 40px;border-radius:8px;text-decoration:none}
+.stats{padding:60px 0;border-top:1px solid rgba(11,60,193,.1);border-bottom:1px solid rgba(11,60,193,.1)}
+.stats .container{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
+.stat-number{font-size:48px;font-weight:800;color:var(--azul);letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.stat-label{font-size:14px;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em}
+.cta-box{background:var(--azul);border-radius:16px;padding:64px;text-align:center;color:var(--white);margin:80px 0}
+.cta-box h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.cta-box p{font-size:16px;line-height:1.6;opacity:.8;max-width:480px;margin:0 auto 32px}
+.btn-white{display:inline-block;background:var(--white);color:var(--azul);font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;padding:16px 40px;border-radius:8px;text-decoration:none}
+footer{padding:40px 0;border-top:1px solid rgba(11,60,193,.1);text-align:center}
+footer p{font-size:13px;color:var(--gray-400)}
+@media(max-width:768px){.stats .container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Carreras Law Firm</div></div></nav>
+<section class="hero"><div class="container">
+<div class="hero-tag">Houston Personal Injury</div>
+<h1>We fight for <span>what you deserve.</span></h1>
+<p>Carreras Law Firm represents injury victims across Texas with aggressive, results-driven legal representation. No fee unless we win.</p>
+<a href="#" class="btn-primary">Free Consultation</a>
+</div></section>
+<section class="stats"><div class="container">
+<div><div class="stat-number">$50M+</div><div class="stat-label">Recovered for clients</div></div>
+<div><div class="stat-number">500+</div><div class="stat-label">Cases handled</div></div>
+<div><div class="stat-number">98%</div><div class="stat-label">Client satisfaction</div></div>
+</div></section>
+<div class="container"><div class="cta-box">
+<h2>Injured? Call us now.</h2>
+<p>Every case starts with a free, no-obligation consultation. We do not get paid unless you win.</p>
+<a href="tel:+18325551234" class="btn-white">Call (832) 555-1234</a>
+</div></div>
+<footer><div class="container"><p>2026 Carreras Law Firm. All rights reserved. Houston, Texas.</p></div></footer>
+</body>
+</html>
