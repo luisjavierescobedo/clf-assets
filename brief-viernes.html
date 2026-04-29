@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-production brief / Car yap mega session / Carreras Law Firm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --warm-white: #FEF9F6;
+    --paper-white: #FFFFFF;
+    --black: #0F0F0F;
+    --klein-blue: #002FA7;
+    --fg-muted: #5A5A5A;
+    --fg-quiet: #8A8A85;
+    --rule: #1A1A1A;
+    --rule-soft: #D9D4CE;
+    --rule-hair: #ECE7E1;
+
+    --font-display: "General Sans", "Inter", system-ui, sans-serif;
+    --font-body: "Manrope", "Inter", system-ui, sans-serif;
+
+    --track-display: -0.025em;
+    --track-eyebrow: 0.14em;
+
+    --measure: 64ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--warm-white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .doc {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 64px 56px 96px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    margin: 0;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    text-transform: lowercase;
+    margin: 0;
+  }
+
+  header.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  header.head .right { text-align: right; }
+  header.head .right .meta {
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 4px 0 0;
+  }
+
+  .title-block { margin: 0 0 16px; }
+  .title-block .num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    display: block;
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 0.98;
+    letter-spacing: var(--track-display);
+    margin: 0 0 14px;
+    color: var(--black);
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    max-width: 56ch;
+  }
+
+  .session-meta {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--black);
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .session-meta span + span::before { content: " / "; color: var(--fg-quiet); margin: 0 6px; }
+
+  section { margin: 44px 0 0; }
+  section.first { margin-top: 56px; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+  .section-head .marker {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  p { margin: 0 0 12px; max-width: var(--measure); text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+
+  .lede-graf {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    max-width: 60ch;
+    margin: 0 0 14px;
+  }
+
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  ul.clean li {
+    padding: 6px 0 6px 22px;
+    border-bottom: 1px solid var(--rule-hair);
+    position: relative;
+    line-height: 1.5;
+    max-width: var(--measure);
+  }
+  ul.clean li:last-child { border-bottom: 0; }
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 10px;
+    height: 1px;
+    background: var(--black);
+  }
+
+  dl.fields {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 4px 24px;
+    margin: 0;
+  }
+  dl.fields dt {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-hair);
+  }
+  dl.fields dd {
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-hair);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  dl.fields dt:first-of-type, dl.fields dd:first-of-type { border-top: 1px solid var(--rule); }
+
+  .route {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 4px 24px;
+    margin: 0;
+  }
+  .route dt {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    padding: 10px 0;
+    border-top: 1px solid var(--rule-hair);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .route dd {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--rule-hair);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .route dt:first-of-type, .route dd:first-of-type { border-top: 1px solid var(--rule); }
+  .route .window {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 4px;
+  }
+  .route .desc {
+    display: block;
+    margin-top: 2px;
+    color: var(--fg-muted);
+    font-size: 13.5px;
+  }
+
+  .take {
+    margin: 22px 0 0;
+    padding: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .take-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-top: 1.5px solid var(--black);
+    padding-top: 14px;
+    margin-bottom: 10px;
+  }
+  .take-head .ep-no {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    text-transform: uppercase;
+  }
+  .take-head h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 4px 0 0;
+    flex: 1;
+  }
+
+  .take .frame {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14.5px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    border-left: 2px solid var(--klein-blue);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 10px;
+    max-width: var(--measure);
+  }
+
+  .take ul.clean { margin-top: 4px; }
+  .take ul.clean li { font-size: 14px; padding-top: 5px; padding-bottom: 5px; }
+  .take ul.clean li::before { top: 14px; }
+
+  .checklist {
+    columns: 2;
+    column-gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checklist li {
+    break-inside: avoid;
+    padding: 7px 0 7px 26px;
+    border-bottom: 1px solid var(--rule-hair);
+    position: relative;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--black);
+    border-radius: 2px;
+  }
+
+  .safe-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 18px 0 6px;
+  }
+
+  .doc-foot {
+    margin-top: 64px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  @media print {
+    @page { size: Letter; margin: 0.6in; }
+    html, body { background: var(--paper-white); }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .doc { max-width: 100%; padding: 0; margin: 0; }
+
+    h1 { font-size: 30pt; line-height: 1; }
+    .lede { font-size: 12pt; }
+    .lede-graf { font-size: 11pt; }
+    .section-head h2 { font-size: 16pt; }
+    .take-head h3 { font-size: 13pt; }
+    .take .frame { font-size: 11pt; }
+
+    .take, .section-head, .route { page-break-inside: avoid; break-inside: avoid; }
+    section { page-break-inside: auto; }
+    h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+
+    a { color: var(--black); text-decoration: none; }
+
+    header.head { padding-bottom: 12pt; margin-bottom: 22pt; }
+    .doc-foot { margin-top: 36pt; }
+
+    .checklist { columns: 2; }
+  }
+
+  @media (max-width: 640px) {
+    .doc { padding: 32px 24px 56px; }
+    h1 { font-size: 38px; }
+    .section-head { grid-template-columns: 36px 1fr; gap: 10px; }
+    dl.fields, .route { grid-template-columns: 1fr; gap: 0; }
+    dl.fields dt, .route dt { padding-bottom: 0; border-bottom: 0; }
+    dl.fields dd, .route dd { padding-top: 4px; border-top: 0; }
+    .checklist { columns: 1; }
+    .take-head { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <header class="head">
+    <p class="wordmark">carreras law firm</p>
+    <div class="right">
+      <p class="eyebrow">Pre-production brief</p>
+      <p class="meta">Internal / Production</p>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <span class="num">Series 03 / Car yap, eight takes</span>
+    <h1>Car yap mega session.</h1>
+    <p class="lede">A three-hour drive through Houston. Eight hot takes, no script. Personality first, production second. The point is to sound like a friend on a voice note, not a lawyer in a commercial.</p>
+    <p class="session-meta">
+      <span>Friday, May 1</span><span>2:30 to 5:30 PM</span><span>Houston streets</span>
+    </p>
+  </div>
+
+  <section class="first" aria-labelledby="overview">
+    <div class="section-head">
+      <span class="marker">01</span>
+      <h2 id="overview">Session overview.</h2>
+    </div>
+
+    <dl class="fields">
+      <dt>Format</dt>
+      <dd>Vertical 9:16. Black and white grade in CapCut.</dd>
+
+      <dt>Target output</dt>
+      <dd>Eight to ten publishable clips, 60 to 180 seconds each.</dd>
+
+      <dt>Approach</dt>
+      <dd>No script. Mental structure only. Riff like you are sending a voice note to a friend with hot takes.</dd>
+
+      <dt>Philosophy</dt>
+      <dd>Personality over production. People follow people, not law firms.</dd>
+
+      <dt>Funnel position</dt>
+      <dd>Pure top of funnel. Virality, personality, zero CTA. You are not selling anything here.</dd>
+
+      <dt>Wardrobe</dt>
+      <dd>Casual, clean, intentional. No sunglasses for the full session. Your face has to be visible.</dd>
+
+      <dt>Hard stop</dt>
+      <dd>5:30 PM. Golden hour ends, the session ends.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="routes">
+    <div class="section-head">
+      <span class="marker">02</span>
+      <h2 id="routes">Session structure. Three routes.</h2>
+    </div>
+
+    <p class="lede-graf">Three driving windows separated by one short reset. The light shifts across the session, and so does the camera. Pace the takes against the route, not the clock.</p>
+
+    <dl class="route">
+      <dt>Route 1</dt>
+      <dd>
+        <p class="window">2:30 to 3:30 PM / Afternoon light</p>
+        Three to four riffs. Warm-up energy. Use the takes that need the most volume and momentum here.
+      </dd>
+
+      <dt>Reset</dt>
+      <dd>
+        <p class="window">3:30 to 3:45 PM / Parked, off camera</p>
+        Review remaining topics. Water. Mental reset before the second block.
+      </dd>
+
+      <dt>Route 2</dt>
+      <dd>
+        <p class="window">3:45 to 4:45 PM / Pre golden hour</p>
+        Three to four riffs. Light starts to flatter. Save the more reflective takes for this stretch.
+      </dd>
+
+      <dt>Route 3</dt>
+      <dd>
+        <p class="window">4:45 to 5:30 PM / Golden hour</p>
+        Two to three closing riffs. The most personal material lands here, including the closer.
+      </dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="takes">
+    <div class="section-head">
+      <span class="marker">03</span>
+      <h2 id="takes">The eight hot takes.</h2>
+    </div>
+
+    <p class="lede-graf">Each take is a topic, not a script. Frame is the angle to walk into. Points are the substance to riff around. Order is suggested, not fixed. Read the road and the light, then pick the next take.</p>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 01</span>
+        <h3>Insurance adjusters are trained to sound nice while lying.</h3>
+      </div>
+      <p class="frame">They sound friendly. Their literal job is to minimize what they pay you.</p>
+      <ul class="clean">
+        <li>"Routine" is their favorite word. Nothing they do on your case is routine.</li>
+        <li>The voice on the phone is calm and warm by design, not by accident.</li>
+        <li>They are trained to sound like your friend while doing the opposite of what a friend would do.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 02</span>
+        <h3>The bilingual gap in Texas personal injury law.</h3>
+      </div>
+      <p class="frame">Forty percent of Texas is Hispanic and Latino. Less than ten percent of personal injury lawyers in Texas speak Spanish.</p>
+      <ul class="clean">
+        <li>A massive market is going completely underserved.</li>
+        <li>Spanish-speaking clients walk in expecting to be ignored, because that is what has happened to them before.</li>
+        <li>At CLF, Spanish is a real operational advantage. Not a banner on the wall, an actual way of working.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 03</span>
+        <h3>Why clients ghost their own lawyers. It is the firm's fault.</h3>
+      </div>
+      <p class="frame">Client ghosting is a symptom of bad firm communication, not bad clients.</p>
+      <ul class="clean">
+        <li>If the client does not know what is happening on their case, they disconnect.</li>
+        <li>The average firm takes two weeks to return a phone call. That is the gap where trust dies.</li>
+        <li>At CLF, the rule is contact every 72 hours. The client always knows where their case stands.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 04</span>
+        <h3>The two-week settlement trap.</h3>
+      </div>
+      <p class="frame">The carrier offers fast because they know the case is worth more than the offer.</p>
+      <ul class="clean">
+        <li>Their main weapon is the financial pressure on a client right after a crash.</li>
+        <li>You are broke, in pain, without a car. Five thousand dollars sounds like salvation.</li>
+        <li>Do not accept anything in the first two weeks. Give the real damage time to surface.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 05</span>
+        <h3>Your case is worth more than you think. That is why lowballs work.</h3>
+      </div>
+      <p class="frame">Most people have no idea what their case is actually worth. The carrier counts on that ignorance. It is their business model.</p>
+      <ul class="clean">
+        <li>A lawyer changes the equation because a lawyer knows the real numbers.</li>
+        <li>It is not exactly that the carrier is robbing you. It is that you do not know what you are holding.</li>
+        <li>The lowball only works on people who cannot price what they have.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 06</span>
+        <h3>The difference between a good lawyer and a good law firm.</h3>
+      </div>
+      <p class="frame">A good lawyer can be trapped inside a terrible firm.</p>
+      <ul class="clean">
+        <li>What matters is not the individual lawyer. It is the system around them. Communication, process, transparency.</li>
+        <li>You can have the best litigator in the world, but if the firm does not answer the phone, none of it lands.</li>
+        <li>CLF is the system, not just the name on the door. That is the difference.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 07</span>
+        <h3>Gen Z does not trust billboards. They trust content.</h3>
+      </div>
+      <p class="frame">The next generation does not look for lawyers on the side of the highway. They look on Google, on TikTok, on YouTube.</p>
+      <ul class="clean">
+        <li>Authentic content beats mass advertising for this audience, every time.</li>
+        <li>That is exactly why we are here, in the car, talking real. Not in a TV commercial.</li>
+        <li>The medium is part of the message. The car proves the point about the firm.</li>
+      </ul>
+    </article>
+
+    <article class="take">
+      <div class="take-head">
+        <span class="ep-no">Take 08</span>
+        <h3>What I learned from my first client.</h3>
+      </div>
+      <p class="frame">A personal story. Identity stays anonymous. The lesson is what defined how CLF operates today.</p>
+      <ul class="clean">
+        <li>What you were taught about what clients actually need.</li>
+        <li>The answer is not winning the case. The answer is knowing somebody is showing up for them.</li>
+        <li>Save this take for golden hour. Emotional, authentic, the closer.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="guardrails">
+    <div class="section-head">
+      <span class="marker">04</span>
+      <h2 id="guardrails">Guardrails. What not to say.</h2>
+    </div>
+
+    <ul class="clean">
+      <li>No specific client stories. Anonymity always, including the first-client take.</li>
+      <li>No absolute claims. Avoid "always" and "never" framing on outcomes or values.</li>
+      <li>No naming carriers. Stay neutral on brands. Talk about tactics, not companies.</li>
+      <li>No commenting on pending cases. Nothing currently active in the firm.</li>
+      <li>No CTA. No "follow me", no "call us". Pure content, no sale.</li>
+    </ul>
+
+    <p class="safe-label">Safe language patterns</p>
+    <ul class="clean">
+      <li>"In my experience..."</li>
+      <li>"Here's what I'd tell someone..."</li>
+      <li>"What I have seen on these cases..."</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="equipment">
+    <div class="section-head">
+      <span class="marker">05</span>
+      <h2 id="equipment">Equipment checklist.</h2>
+    </div>
+
+    <ul class="checklist">
+      <li>iPhone mounted on the dashboard</li>
+      <li>Dynamic mic, clip-on or phone mount</li>
+      <li>Phone charger, fully accessible</li>
+      <li>Backup battery pack</li>
+      <li>Water for the full three hours</li>
+      <li>This brief, printed or in phone notes</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="visual">
+    <div class="section-head">
+      <span class="marker">06</span>
+      <h2 id="visual">Visual style.</h2>
+    </div>
+
+    <ul class="clean">
+      <li>Drive real Houston streets. Recognizable neighborhoods are a brand bonus, not a requirement.</li>
+      <li>Mix of wide shots while driving and close-ups while talking to camera.</li>
+      <li>Natural light only. Golden hour is ideal, afternoon light works.</li>
+      <li>Direct eye contact with the camera when you are landing a strong point.</li>
+      <li>Natural gestures. You are talking, not performing.</li>
+      <li>Ambient sound is fine. Engine, street, the noise of Houston. That is part of the vibe.</li>
+    </ul>
+  </section>
+
+  <footer class="doc-foot">
+    <span>Carreras Law Firm / Internal Production</span>
+    <span>Car yap mega session / May 1, 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
