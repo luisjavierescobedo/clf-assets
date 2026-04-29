@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-production brief / Don't Hire Me x4 / Carreras Law Firm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --warm-white: #FEF9F6;
+    --paper-white: #FFFFFF;
+    --black: #0F0F0F;
+    --klein-blue: #002FA7;
+    --fg-muted: #5A5A5A;
+    --fg-quiet: #8A8A85;
+    --rule: #1A1A1A;
+    --rule-soft: #D9D4CE;
+    --rule-hair: #ECE7E1;
+
+    --font-display: "General Sans", "Inter", system-ui, sans-serif;
+    --font-body: "Manrope", "Inter", system-ui, sans-serif;
+
+    --track-display: -0.025em;
+    --track-eyebrow: 0.14em;
+
+    --measure: 64ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--warm-white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .doc {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 64px 56px 96px;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    margin: 0;
+  }
+
+  /* Wordmark */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    text-transform: lowercase;
+    margin: 0;
+  }
+
+  /* Header */
+  header.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  header.head .right { text-align: right; }
+  header.head .right .meta {
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 4px 0 0;
+  }
+
+  /* Title block */
+  .title-block { margin: 0 0 16px; }
+  .title-block .num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    display: block;
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 0.98;
+    letter-spacing: var(--track-display);
+    margin: 0 0 14px;
+    color: var(--black);
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    max-width: 56ch;
+  }
+
+  .session-meta {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--black);
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .session-meta span + span::before { content: " / "; color: var(--fg-quiet); margin: 0 6px; }
+
+  /* Section anatomy */
+  section { margin: 44px 0 0; }
+  section.first { margin-top: 56px; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+  .section-head .marker {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  /* Body */
+  p { margin: 0 0 12px; max-width: var(--measure); text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  ul.clean li {
+    padding: 6px 0 6px 22px;
+    border-bottom: 1px solid var(--rule-hair);
+    position: relative;
+    line-height: 1.5;
+    max-width: var(--measure);
+  }
+  ul.clean li:last-child { border-bottom: 0; }
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 10px;
+    height: 1px;
+    background: var(--black);
+  }
+
+  /* Field label / value rows for overview */
+  dl.fields {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 4px 24px;
+    margin: 0;
+  }
+  dl.fields dt {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-hair);
+  }
+  dl.fields dd {
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-hair);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  dl.fields dt:first-of-type, dl.fields dd:first-of-type { border-top: 1px solid var(--rule); }
+
+  /* Episode card */
+  .episode {
+    margin: 28px 0 0;
+    padding: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .episode-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-top: 1.5px solid var(--black);
+    padding-top: 14px;
+    margin-bottom: 14px;
+  }
+  .episode-head .ep-no {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    text-transform: uppercase;
+  }
+  .episode-head h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 4px 0 0;
+    flex: 1;
+  }
+  .episode-head .duration {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+
+  .ep-block { margin: 14px 0 0; }
+  .ep-block .label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 6px;
+  }
+
+  .quote {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    border-left: 2px solid var(--klein-blue);
+    padding: 4px 0 4px 16px;
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .quote.close {
+    border-left-color: var(--black);
+    color: var(--black);
+    font-style: italic;
+  }
+
+  .memorize {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    margin-left: 8px;
+  }
+
+  /* Guardrails */
+  .guardrails {
+    background: transparent;
+    padding: 0;
+  }
+
+  /* Equipment */
+  .checklist {
+    columns: 2;
+    column-gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checklist li {
+    break-inside: avoid;
+    padding: 7px 0 7px 26px;
+    border-bottom: 1px solid var(--rule-hair);
+    position: relative;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--black);
+    border-radius: 2px;
+  }
+
+  /* Footer */
+  .doc-foot {
+    margin-top: 64px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* Print rules */
+  @media print {
+    @page { size: Letter; margin: 0.6in; }
+    html, body { background: var(--paper-white); }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .doc { max-width: 100%; padding: 0; margin: 0; }
+
+    h1 { font-size: 32pt; line-height: 1; }
+    .lede { font-size: 12pt; }
+    .section-head h2 { font-size: 16pt; }
+    .episode-head h3 { font-size: 14pt; }
+    .quote { font-size: 11.5pt; }
+
+    .episode, .ep-block, .section-head { page-break-inside: avoid; break-inside: avoid; }
+    section { page-break-inside: auto; }
+    h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+
+    a { color: var(--black); text-decoration: none; }
+
+    /* Hide nothing, but keep the wordmark/eyebrow tight */
+    header.head { padding-bottom: 12pt; margin-bottom: 22pt; }
+    .doc-foot { margin-top: 36pt; }
+
+    .checklist { columns: 2; }
+  }
+
+  /* Small viewport polish (the file is print-bound but still readable on screen) */
+  @media (max-width: 640px) {
+    .doc { padding: 32px 24px 56px; }
+    h1 { font-size: 38px; }
+    .section-head { grid-template-columns: 36px 1fr; gap: 10px; }
+    dl.fields { grid-template-columns: 1fr; gap: 0; }
+    dl.fields dt { padding-bottom: 0; border-bottom: 0; }
+    dl.fields dd { padding-top: 4px; border-top: 0; }
+    .checklist { columns: 1; }
+    .episode-head { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <header class="head">
+    <p class="wordmark">carreras law firm</p>
+    <div class="right">
+      <p class="eyebrow">Pre-production brief</p>
+      <p class="meta">Internal / Production</p>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <span class="num">Series 02 / Episodes 01 to 04</span>
+    <h1>Don't Hire Me x4.</h1>
+    <p class="lede">Four short-form episodes shot in one session. Direct, educational, no pitch. The half of crash victims who never hire a lawyer is the audience.</p>
+    <p class="session-meta">
+      <span>Thursday, April 30</span><span>1:00 to 2:30 PM CT</span><span>Garage Studio, Houston</span>
+    </p>
+  </div>
+
+  <section class="first" aria-labelledby="overview">
+    <div class="section-head">
+      <span class="marker">01</span>
+      <h2 id="overview">Session overview.</h2>
+    </div>
+
+    <dl class="fields">
+      <dt>Format</dt>
+      <dd>Vertical 9:16. Mid-century chair. Octagonal softbox. Static frame.</dd>
+
+      <dt>Target output</dt>
+      <dd>Four episodes, 60 to 90 seconds each. Publishable on TikTok and IG Reels.</dd>
+
+      <dt>Raw footage</dt>
+      <dd>15 minutes per episode. 5 minute break between each pair. 60 minutes total of raw.</dd>
+
+      <dt>Edit ratio</dt>
+      <dd>60 minutes of raw cuts down to 4 publishable clips.</dd>
+
+      <dt>Wardrobe</dt>
+      <dd>Dark jeans or chinos. Light solid top. No logos. Professional but approachable.</dd>
+
+      <dt>Tone</dt>
+      <dd>Direct, expert, educational. No selling. Pure TOFU, top of funnel, awareness only. The point is to help, not to close.</dd>
+
+      <dt>Audience</dt>
+      <dd>Half of accident victims never hire a lawyer. These episodes are for them.</dd>
+
+      <dt>Hard stop</dt>
+      <dd>2:30 PM CT. Break before the next block.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="episodes">
+    <div class="section-head">
+      <span class="marker">02</span>
+      <h2 id="episodes">The four episodes.</h2>
+    </div>
+
+    <article class="episode">
+      <div class="episode-head">
+        <span class="ep-no">Ep. 01</span>
+        <h3>Don't settle fast.</h3>
+        <span class="duration">90 sec target</span>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Hook / first 3 seconds <span class="memorize">memorize exact</span></p>
+        <p class="quote">If you get in a car crash tomorrow, the last thing you should do in the first two weeks is settle with the insurance company. Here's why.</p>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Talking points / riff naturally, do not read</p>
+        <ul class="clean">
+          <li>The insurer calls about two weeks after the crash with an offer.</li>
+          <li>You are broke, scared, in pain. You want it resolved.</li>
+          <li>That offer is roughly 20% of what your case is actually worth.</li>
+          <li>Most settlements happen before you know the true extent of your injuries.</li>
+          <li>Whiplash can take 3 to 6 months to fully manifest.</li>
+          <li>Physical therapy costs are frequently triple the initial estimate.</li>
+          <li>You cannot settle twice. Settlement is final. That is the point.</li>
+        </ul>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Close / final line <span class="memorize">memorize exact</span></p>
+        <p class="quote close">Give yourself time. The insurance company isn't going anywhere. But a low settlement? That's gone forever.</p>
+      </div>
+    </article>
+
+    <article class="episode">
+      <div class="episode-head">
+        <span class="ep-no">Ep. 02</span>
+        <h3>Refuse recorded statements.</h3>
+        <span class="duration">60 sec target</span>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Hook / first 3 seconds <span class="memorize">memorize exact</span></p>
+        <p class="quote">An insurance company is going to call you asking to record your statement. Do not let them. I'm going to tell you why.</p>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Talking points / riff naturally</p>
+        <ul class="clean">
+          <li>The adjuster calls and asks to record your statement.</li>
+          <li>They frame it as "routine" or "just documentation".</li>
+          <li>Reality: anything you say on that recording can be used against you later.</li>
+          <li>You may contradict yourself. Pain shifts. Details settle with time.</li>
+          <li>Carriers use those recordings to reduce payouts or deny claims.</li>
+          <li>You have the right to refuse. Period.</li>
+        </ul>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Close / final line <span class="memorize">memorize exact</span></p>
+        <p class="quote close">Everything you say on that recording stays in their file. Forever. Don't give it to them.</p>
+      </div>
+    </article>
+
+    <article class="episode">
+      <div class="episode-head">
+        <span class="ep-no">Ep. 03</span>
+        <h3>Document everything.</h3>
+        <span class="duration">90 sec target</span>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Hook / first 3 seconds <span class="memorize">memorize exact</span></p>
+        <p class="quote">You crashed your car yesterday. In the next 48 hours, you're going to lose evidence. Here's what you need to photograph and save.</p>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Talking points / riff naturally</p>
+        <ul class="clean">
+          <li>After a crash, everything is evidence.</li>
+          <li>Photos of the scene from every angle.</li>
+          <li>Photos of the vehicle damage, both close-up and wide.</li>
+          <li>Photos of your injuries. Multiple days, as they evolve.</li>
+          <li>Save text messages, emails, voicemails with the carrier.</li>
+          <li>Medical records, receipts, physical therapy invoices. Save all of it.</li>
+          <li>Police report number.</li>
+          <li>Insurance policy number.</li>
+          <li>Witness contact information.</li>
+        </ul>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Close / final line <span class="memorize">memorize exact</span></p>
+        <p class="quote close">I've seen cases worth $100K reduced to $30K because someone didn't document. Don't be that person.</p>
+      </div>
+    </article>
+
+    <article class="episode">
+      <div class="episode-head">
+        <span class="ep-no">Ep. 04</span>
+        <h3>The insurance playbook.</h3>
+        <span class="duration">90 sec target</span>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Hook / first 3 seconds <span class="memorize">memorize exact</span></p>
+        <p class="quote">Insurance companies follow the same playbook with every claim. Once you know the playbook, you can't be fooled by it.</p>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Talking points / riff naturally</p>
+        <ul class="clean">
+          <li>Carriers run the same playbook on every claim.</li>
+          <li>Step 1: Call you immediately, while you're emotional, injured, confused.</li>
+          <li>Step 2: Ask for a recorded statement (covered in Ep. 02).</li>
+          <li>Step 3: Lowball offer within 4 to 6 weeks.</li>
+          <li>Step 4: Delay, delay, delay. They wait for you to give up or take less.</li>
+          <li>Step 5: Deny or minimize wherever they can.</li>
+          <li>Your counter-play: document, do not settle fast, get representation.</li>
+        </ul>
+      </div>
+
+      <div class="ep-block">
+        <p class="label">Close / final line <span class="memorize">memorize exact</span></p>
+        <p class="quote close">The game is rigged in their favor. But if you know the rules, you can level the playing field.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="guardrails">
+    <div class="section-head">
+      <span class="marker">03</span>
+      <h2 id="guardrails">Guardrails. What not to say.</h2>
+    </div>
+
+    <ul class="clean">
+      <li>No specific legal advice. You are giving general information, not representation.</li>
+      <li>No absolute claims about settlement values, e.g. "always worth 5x".</li>
+      <li>No naming carriers as "bad". Stay neutral. Focus on tactics, not brands.</li>
+      <li>No "hire me instead". That is the entire point. You are not closing here.</li>
+    </ul>
+
+    <p class="label" style="font-family:var(--font-display);font-weight:500;font-size:10px;letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--fg-muted);margin:18px 0 6px;">Safe language patterns</p>
+    <ul class="clean">
+      <li>"In my experience..."</li>
+      <li>"I would never..."</li>
+      <li>"Here's what I'd tell someone..."</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="equipment">
+    <div class="section-head">
+      <span class="marker">04</span>
+      <h2 id="equipment">Equipment checklist.</h2>
+    </div>
+
+    <ul class="checklist">
+      <li>Camera and tripod, fixed position, no movement</li>
+      <li>Octagonal softbox</li>
+      <li>Two panel lights</li>
+      <li>Lavalier mic</li>
+      <li>iPhone backup</li>
+      <li>AC running 30 minutes early (12:30 PM)</li>
+      <li>Water and snacks</li>
+      <li>This brief, printed</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="visual">
+    <div class="section-head">
+      <span class="marker">05</span>
+      <h2 id="visual">Visual style.</h2>
+    </div>
+
+    <ul class="clean">
+      <li>Seated in the chair, mid-shot from the waist up.</li>
+      <li>Direct eye contact with the camera.</li>
+      <li>Natural hand gestures. You are explaining, not performing.</li>
+      <li>Vertical 9:16. Do not waste headroom.</li>
+    </ul>
+  </section>
+
+  <footer class="doc-foot">
+    <span>Carreras Law Firm / Internal Production</span>
+    <span>Don't Hire Me x4 / Apr 30, 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
