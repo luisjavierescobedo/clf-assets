@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Take matrix / Car yap mega session / Carreras Law Firm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --warm-white: #FEF9F6;
+    --paper-white: #FFFFFF;
+    --black: #0F0F0F;
+    --klein-blue: #002FA7;
+    --fg-muted: #5A5A5A;
+    --fg-quiet: #8A8A85;
+    --rule: #1A1A1A;
+    --rule-soft: #D9D4CE;
+    --rule-hair: #ECE7E1;
+    --chip-bg: #F5EFE9;
+    --chip-bg-active: #002FA7;
+    --highlight: #FFF6D6;
+
+    --font-display: "General Sans", "Inter", system-ui, sans-serif;
+    --font-body: "Manrope", "Inter", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    --track-display: -0.025em;
+    --track-eyebrow: 0.14em;
+
+    --measure: 64ch;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--warm-white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .doc {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--track-eyebrow);
+    color: var(--klein-blue);
+    margin: 0;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    text-transform: lowercase;
+    margin: 0;
+  }
+
+  header.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  header.head .right { text-align: right; }
+  header.head .right .meta {
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 4px 0 0;
+  }
+
+  .title-block { margin: 0 0 24px; max-width: 820px; }
+  .title-block .num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    display: block;
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 0.98;
+    letter-spacing: var(--track-display);
+    margin: 0 0 14px;
+    color: var(--black);
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .session-meta {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--black);
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .session-meta span + span::before { content: " / "; color: var(--fg-quiet); margin: 0 6px; }
+
+  /* Toolbar */
+  .toolbar {
+    margin: 36px 0 20px;
+    padding: 18px 0;
+    border-top: 1.5px solid var(--black);
+    border-bottom: 1px solid var(--rule-hair);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    min-width: 92px;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 6px 12px;
+    background: var(--chip-bg);
+    color: var(--black);
+    border: 1px solid transparent;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .chip:hover { border-color: var(--rule); }
+  .chip.active {
+    background: var(--klein-blue);
+    color: var(--paper-white);
+  }
+  .chip-count {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--fg-muted);
+    margin-left: auto;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  /* Take card */
+  .take-list { margin-top: 28px; }
+
+  .take-card {
+    border-top: 1.5px solid var(--black);
+    padding: 28px 0 32px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .take-card.hidden { display: none; }
+
+  .take-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .take-meta-bar .left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .take-no {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+  }
+  .take-framework {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--chip-bg);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .take-status {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .take-status .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--klein-blue);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .take-card h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: var(--black);
+    text-wrap: balance;
+    max-width: 28ch;
+  }
+
+  .hook-block {
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    background: var(--paper-white);
+    border-left: 3px solid var(--klein-blue);
+    border-radius: 0 4px 4px 0;
+  }
+  .hook-block .hook-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    margin: 0 0 6px;
+  }
+  .hook-block p {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .body-block {
+    margin: 0 0 14px;
+  }
+  .body-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 8px;
+  }
+  .body-section {
+    margin: 0 0 12px;
+    padding-left: 14px;
+    border-left: 1px solid var(--rule-hair);
+    max-width: 64ch;
+  }
+  .body-section:last-child { margin-bottom: 0; }
+  .body-section .tag {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--klein-blue);
+    margin-right: 8px;
+  }
+  .body-section p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--black);
+  }
+
+  .take-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule-hair);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .foot-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .foot-item .label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .foot-item .value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--black);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  .empty {
+    padding: 48px 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--fg-muted);
+  }
+
+  .doc-foot {
+    margin-top: 64px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    letter-spacing: var(--track-eyebrow);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 720px) {
+    .doc { padding: 32px 22px 56px; }
+    .filter-label { min-width: 100%; }
+    .take-card h3 { font-size: 22px; }
+    .hook-block p { font-size: 15px; }
+    .take-meta-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @media print {
+    @page { size: Letter; margin: 0.5in; }
+    body { background: var(--paper-white); font-size: 10.5pt; line-height: 1.45; }
+    .doc { max-width: 100%; padding: 0; }
+    .toolbar { display: none; }
+    .take-card { page-break-inside: avoid; break-inside: avoid; }
+    h1 { font-size: 28pt; }
+    .take-card h3 { font-size: 14pt; }
+    .hook-block { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <header class="head">
+    <p class="wordmark">carreras law firm</p>
+    <div class="right">
+      <p class="eyebrow">Take matrix</p>
+      <p class="meta">Internal / Production</p>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <span class="num">Series 03 / Car yap mega session / Scripted takes</span>
+    <h1>Seven topics, three frameworks each.</h1>
+    <p class="lede">Twenty-one scripted takes from the May 1 session. Each topic written three ways: Hook&thinsp;&rsaquo;&thinsp;Story&thinsp;&rsaquo;&thinsp;Points, The 8 Mile, and The 4-5 Things. Pick the angle that matches the moment.</p>
+    <p class="session-meta">
+      <span>Friday, May 1, 2026</span><span>2:30 to 5:30 PM</span><span>Houston streets</span>
+    </p>
+  </div>
+
+  <div class="toolbar" role="region" aria-label="Filters">
+    <div class="filter-row">
+      <span class="filter-label">Take</span>
+      <div class="chips" id="chips-take"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Framework</span>
+      <div class="chips" id="chips-framework"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Language</span>
+      <div class="chips" id="chips-language"></div>
+      <span class="chip-count" id="chip-count"></span>
+    </div>
+  </div>
+
+  <div class="take-list" id="take-list"></div>
+
+  <div class="empty hidden" id="empty-state">No takes match the current filters.</div>
+
+  <footer class="doc-foot">
+    <span>Carreras Law Firm / Internal Production</span>
+    <span>Take matrix v1 / May 1, 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  const TAKES = [
+    {
+      take: "01",
+      title: "The Adjuster Call",
+      framework: "Hook > Story > Points",
+      hook: "\"I'm fine\" is the worst thing you can say to an insurance adjuster after a crash. Let's break down how insurance companies treat injury claims.",
+      body: [
+        { tag: "STORY", text: "Last week I got a call from a client. The adjuster had already called her within 48 hours. Asked how she was, she said 'I'm fine.' Three weeks later, pain kicked in. Adjuster pulled the recording." },
+        { tag: "POINT 1", text: "They call within 24-48 hours. Sound warm, friendly. That tone is intentional. The call is RECORDED." },
+        { tag: "POINT 2", text: "'I'm fine' gets saved. When injuries appear weeks later, they use YOUR words against YOUR claim. 'I don't know what happened' = they go with the other driver's version." }
+      ],
+      duration: "~60s", graphics: 30, language: "EN", status: "Scripted"
+    },
+    {
+      take: "01",
+      title: "The Adjuster Call",
+      framework: "The 8 Mile",
+      hook: "\"I'm fine\" is the worst thing you can say to an insurance adjuster after a crash. Let's break down how insurance companies treat injury claims.",
+      body: [
+        { tag: "COUNTER", text: "People might think the adjuster is just being nice. 'I'm fine' is just polite, no big deal. The insurance company is there to help." },
+        { tag: "DISPROVE", text: "That call is a recorded line. Everything you say will be used against you. The friendliness is the tactic. The recording is the weapon. When your whiplash kicks in 3 weeks later, they pull YOUR words." },
+        { tag: "POINT", text: "Never say 'I'm fine' and never say 'I don't know what happened.' Both will be weaponized against your claim." }
+      ],
+      duration: "~60s", graphics: 30, language: "EN", status: "Scripted"
+    },
+    {
+      take: "01",
+      title: "The Adjuster Call",
+      framework: "The 4-5 Things",
+      hook: "\"I'm fine\" is the worst thing you can say to an insurance adjuster after a crash. Let's break down how insurance companies treat injury claims.",
+      body: [
+        { tag: "THING 1", text: "The adjuster calls within 24-48 hours. Not because they care. Because they want your recorded statement before you talk to a lawyer." },
+        { tag: "THING 2", text: "They ask 'how are you doing?' in the warmest tone. That warmth is trained. Tactic to get you to let your guard down." },
+        { tag: "THING 3", text: "'I'm fine' becomes Exhibit A when you claim injuries 3 weeks later." },
+        { tag: "THING 4", text: "'I don't know what happened' + the other driver says you merged into their lane = adjuster goes with their version. Your own words confirm you don't know." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "02",
+      title: "The Bilingual Gap",
+      framework: "Hook > Story > Points",
+      hook: "Have you noticed how many attorneys advertise trying to speak Spanish and they just can't pull it off? As Peter Drucker said, culture eats strategy for breakfast.",
+      body: [
+        { tag: "STORY", text: "I was in a deposition with a Puerto Rican client. The translator was interpreting, but the words my client used literally meant different things in Puerto Rican Spanish. Nobody in the room caught it except me — I was the only one who was actually Hispanic. I had to object to the translation. After that, everything made sense." },
+        { tag: "POINT 1", text: "Lost in Translation is real. 25 countries speak Spanish. Each has different words, context. A translator doesn't catch cultural nuance." },
+        { tag: "POINT 2", text: "It's not just language. It's WhatsApp over iMessage. Understanding family values, how we greet people, trust issues with professionals. 6% of PI lawyers in Texas are Hispanic. 40% of Texans are Hispanic. That gap is the problem." }
+      ],
+      duration: "~90s", graphics: 45, language: "Bilingual", status: "Scripted"
+    },
+    {
+      take: "02",
+      title: "The Bilingual Gap",
+      framework: "The 8 Mile",
+      hook: "Have you noticed how many attorneys advertise trying to speak Spanish and they just can't pull it off? As Peter Drucker said, culture eats strategy for breakfast.",
+      body: [
+        { tag: "COUNTER", text: "People might think a translator solves it. A Spanish-speaking assistant is enough. Language is just words." },
+        { tag: "DISPROVE", text: "25 countries speak Spanish, each with different terms, idioms, context. Translator catches words, misses meaning. I've seen it in depositions — client using words that literally meant something else, nobody caught it but me." },
+        { tag: "POINT", text: "What unites Hispanics is not the language. It's the culture. Family values, food, saying buenos dias, communicating on WhatsApp. If you don't understand that, you don't understand your client." }
+      ],
+      duration: "~90s", graphics: 45, language: "Bilingual", status: "Scripted"
+    },
+    {
+      take: "02",
+      title: "The Bilingual Gap",
+      framework: "The 4-5 Things",
+      hook: "Have you noticed how many attorneys advertise trying to speak Spanish and they just can't pull it off? As Peter Drucker said, culture eats strategy for breakfast.",
+      body: [
+        { tag: "THING 1", text: "6% of PI lawyers in Texas are Hispanic. 40% of Texans are Hispanic. Massive representation gap." },
+        { tag: "THING 2", text: "WhatsApp. Every Hispanic communicates on WhatsApp. How many law firms use WhatsApp with clients? Almost none." },
+        { tag: "THING 3", text: "Spanish is vast. 25 countries, different words, different meanings. I've seen translations go wrong in depositions because nobody understood cultural context." },
+        { tag: "THING 4", text: "What unites us is not language. It's family values, the food, saying buenos dias, the street dog, trust issues with professionals. That's what a Hispanic attorney brings that a translator never will." }
+      ],
+      duration: "~2 min", graphics: 60, language: "Bilingual", status: "Scripted"
+    },
+    {
+      take: "03",
+      title: "Why Clients Ghost",
+      framework: "Hook > Story > Points",
+      hook: "I was prepping a client for a deposition. You won't believe what was behind her on camera.",
+      body: [
+        { tag: "STORY", text: "Pre-COVID we prepped clients in person morning-of. 8-10am prep, 11am deposition. Worked great. Then everything went online. Kept same-day process but lost control. One client moved to a different chair for the actual deposition. Behind her: a sign that said 'I LOVE TO GET DRUNK.' This was a DWI-related case." },
+        { tag: "POINT 1", text: "Since then, we prep 2 days before. Not just content — to test internet, lighting, background. Prep = environment check." },
+        { tag: "POINT 2", text: "Added reminders: 1 week, 3 days, 1 day, morning of. Because people forget. Forgotten depositions = delays, fees, and ammunition for the defense." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "03",
+      title: "Why Clients Ghost",
+      framework: "The 8 Mile",
+      hook: "Most lawyers will tell you it's okay to prep the morning of a deposition. Let me tell you why not.",
+      body: [
+        { tag: "COUNTER", text: "People might think morning-of prep is fine. The client will show up, be professional, handle it. A Zoom deposition is easier than in-person." },
+        { tag: "DISPROVE", text: "After COVID, depositions went online. Lost control of environment. Bad internet. Dogs barking. One client had 'I LOVE TO GET DRUNK' sign behind her during a DWI-related case. We didn't catch it because we prepped same-day in a different room." },
+        { tag: "POINT", text: "That's why we moved prep to 2 days before. Not just content prep — environment prep. Added 4 layers of reminders because when a client forgets and cancels day-of, case gets delayed, fees stack, defense says your client doesn't take this seriously." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "03",
+      title: "Why Clients Ghost",
+      framework: "The 4-5 Things",
+      hook: "Here are 4 things we changed after a client almost destroyed her case on a Zoom deposition.",
+      body: [
+        { tag: "THING 1", text: "Moved depo prep from same-day to 2 days before. Not just content — to test internet, lighting, background. One client had 'I LOVE TO GET DRUNK' sign behind her in a DWI case." },
+        { tag: "THING 2", text: "4 layers of reminders: 1 week, 3 days, 1 day, morning of. Clients forget. Missed deposition = delays, fees, defense ammunition." },
+        { tag: "THING 3", text: "Prep session is now an environment check, not just legal prep. What's behind you? Is internet stable? Is it quiet?" },
+        { tag: "THING 4", text: "Bigger lesson: #1 bar complaint = lack of communication. If you're a client, don't ghost your lawyer. If you're a lawyer, build systems so your client never has to wonder what's happening." }
+      ],
+      duration: "~2 min", graphics: 60, language: "EN", status: "Scripted"
+    },
+    {
+      take: "04",
+      title: "Two-Week Settlement Trap",
+      framework: "Hook > Story > Points",
+      hook: "Settling your injury claim within two weeks of a crash is the worst thing you can do.",
+      body: [
+        { tag: "STORY", text: "A client recently came to me about one month after a crash. Turns out she settled the claim for $5,000 three days after because she felt fine. One week later, pain began in her neck and lower back. She went to the doctor and ended up having herniated discs requiring months of medical treatment. When she came to me, it was too late — once you settle, you can never go back." },
+        { tag: "POINT 1", text: "Insurance companies know how whiplash injuries work. They know you feel fine the first few days. They want to settle before the adrenaline wears off, before inflammation kicks in." },
+        { tag: "POINT 2", text: "They want to settle before you talk to a lawyer, because a lawyer would tell you everything you're entitled to. Once you accept, the case is over. Not when you need surgery. Not ever." }
+      ],
+      duration: "~60s", graphics: 30, language: "EN", status: "Scripted"
+    },
+    {
+      take: "04",
+      title: "Two-Week Settlement Trap",
+      framework: "The 8 Mile",
+      hook: "Settling your injury claim within two weeks of a crash is the worst thing you can do.",
+      body: [
+        { tag: "COUNTER", text: "Most people think that feeling a little sore after a low-impact crash or fender bender means you're not really injured." },
+        { tag: "DISPROVE", text: "Research and medical science show that the severity of the impact does not determine the severity of the injury. Fender benders cause herniated discs. That is medical fact. Whiplash injuries are very common and the symptoms often don't show up for days or weeks after the crash." },
+        { tag: "POINT", text: "Once you accept the settlement, the case is over. You cannot go back for more money. Not when you find out you need more treatment. Not even if you need surgery in the future." }
+      ],
+      duration: "~60s", graphics: 30, language: "EN", status: "Scripted"
+    },
+    {
+      take: "04",
+      title: "Two-Week Settlement Trap",
+      framework: "The 4-5 Things",
+      hook: "Settling your injury claim within two weeks of a crash is the worst thing you can do. Here are a few reasons why insurance companies want to settle quickly on low-impact cases.",
+      body: [
+        { tag: "THING 1", text: "They know whiplash injuries work on a delay. First few days you feel fine. Adrenaline wears off, inflammation kicks in, pain comes later. They try to settle before you realize the severity of your injuries." },
+        { tag: "THING 2", text: "They want to close before you talk to a lawyer. A lawyer would tell you all the rights and benefits you have that the insurance company isn't telling you." },
+        { tag: "THING 3", text: "They understand that especially in low-impact cases, you just want to get it over with. You want your car back, you want to move on. They bank on that urgency and offer the least amount of money they're ever going to offer — immediately after the crash." },
+        { tag: "THING 4", text: "Once you accept, it's over. You cannot go back. Not for more treatment. Not for surgery. Not ever." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "05",
+      title: "What a PI Lawyer Does",
+      framework: "Hook > Story > Points",
+      hook: "Insurance claims are always worth more whenever there's a lawyer involved. Have you ever wondered why that is?",
+      body: [
+        { tag: "STORY", text: "Last year I had a case where a client got hit at a traffic light. A little sore in the neck. Wanted the car fixed and some compensation for missing work. He and his mom wanted to handle it themselves — didn't think it was a big deal, didn't want to pay a lawyer a percentage. They ended up hiring me through a friend's recommendation. I investigated, looked at all recovery avenues. Got him checked out — turns out he had herniated discs, injury was more severe than he thought. Then I discovered an additional insurance policy: a UIM policy from his mom's car — a different vehicle not even involved in the crash — that covered him because they lived in the same household. That's a clause the insurance company is not required to tell you about." },
+        { tag: "POINT", text: "He got 5 times more money than he was initially expecting. Even after attorney fees. The information gap between what you know and what they know is their biggest advantage. A lawyer closes that gap." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "05",
+      title: "What a PI Lawyer Does",
+      framework: "The 8 Mile",
+      hook: "Insurance claims are always worth more whenever there's a lawyer involved. Have you ever wondered why that is?",
+      body: [
+        { tag: "COUNTER", text: "People might think dealing with the insurance company is pretty straightforward." },
+        { tag: "DISPROVE", text: "Insurance companies are not doing anything illegal. That's important to understand. But they spend billions of dollars every year training their employees to find every loophole, every vague policy language argument, every procedural excuse to justify a denial or a reduced offer. They also only tell you what they're legally required to tell you. Which is frankly not much." },
+        { tag: "POINT", text: "What a personal injury attorney actually does is two things. First, counter every excuse and loophole they try to use against you. Second, investigate every benefit and avenue of recovery you may be entitled to — including the ones the insurance company has absolutely no incentive to ever bring up with you. The information gap between what you know and what they know is their biggest advantage. A lawyer closes that gap. That's why insurance claims are always worth more whenever there's a lawyer involved." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "05",
+      title: "What a PI Lawyer Does",
+      framework: "The 4-5 Things",
+      hook: "Insurance claims are always worth more whenever there's a lawyer involved. Have you ever wondered why that is? Here are a few reasons why hiring a lawyer results in more money in your pocket.",
+      body: [
+        { tag: "THING 1", text: "Insurance companies are not doing anything illegal. That's important to understand. But they spend billions of dollars every year training their employees to find every loophole, every vague policy language argument, and every procedural excuse to justify a denial or reduced offer." },
+        { tag: "THING 2", text: "They also only tell you what they're legally required to tell you. Which is frankly not much." },
+        { tag: "THING 3", text: "What a personal injury lawyer actually does is two things. First, they counter every excuse and loophole they try to use against you. Second, they investigate every benefit and avenue of recovery you may be entitled to — including the ones the insurance company has absolutely no incentive to ever bring up with you." },
+        { tag: "THING 4", text: "The information gap between what you know and what they know is their biggest advantage. A lawyer closes that gap. That's why insurance claims are always worth more when there's a lawyer involved." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "06",
+      title: "Good Lawyer vs Good Firm",
+      framework: "Hook > Story > Points",
+      hook: "Have you ever noticed how people always ask 'who is the best lawyer' but never 'which is the best law firm'? Those are two very different questions. A great lawyer inside a bad firm is like a Ferrari with no engine.",
+      body: [
+        { tag: "STORY", text: "I've worked at two different law firms with very different operating systems. Both had great lawyers. But at one firm, with 2 lawyers and 2 assistants, we handled 350 cases — 250 in litigation — without missing a single deadline, staying on top of every case, keeping clients happy, getting great results. At the other firm, 3 lawyers and 4 support staff plus an admin handled only 150 cases, about 40 in litigation. The difference was experienced, high-quality support staff and a great case management system vs. inexperienced staff learning as they went. At the first firm, lawyers did only lawyer work. At the second, the lawyer was doing a lot of non-lawyer things." },
+        { tag: "POINT", text: "Good operating systems and a capable team give the lawyer back the time and bandwidth to actually be a lawyer. You could have the best trial lawyer in Houston, but if the firm isn't answering the phone, if nothing is organized, that talent never reaches the client. It is wasted. A great firm ecosystem produces great work product, great work product produces better outcomes, better outcomes mean more money in the client's pocket. That is why investing in systems and team capacity is not overhead. It is the product." },
+        { tag: "NOTE", text: "Frame as lessons learned about systems. Never imply criticism of specific firms or people." }
+      ],
+      duration: "~2 min", graphics: 60, language: "EN", status: "Scripted"
+    },
+    {
+      take: "06",
+      title: "Good Lawyer vs Good Firm",
+      framework: "The 8 Mile",
+      hook: "Have you ever noticed how people always ask 'who is the best lawyer' but never 'which is the best law firm'? Those are two very different questions. A great lawyer inside a bad firm is like a Ferrari with no engine.",
+      body: [
+        { tag: "COUNTER", text: "Most people assume that hiring the most talented, most experienced lawyer is always the better choice for your case." },
+        { tag: "DISPROVE", text: "However, that is not always true. A great lawyer inside a poorly run firm produces mediocre results. The two are not the same thing. Good operating systems and a capable team give the lawyer back the time and bandwidth to actually be a lawyer, instead of burning energy on things that do not require a law degree." },
+        { tag: "POINT", text: "You could have the best trial lawyer in Houston sitting in an office. But if the firm is not answering the phones, if they're taking on more cases than the team can handle, if nothing is organized, that talent never reaches the client. It is wasted. A great firm ecosystem produces great work product, great work product produces better outcomes, better outcomes mean more money in the client's pocket. That is a whole chain. That is why investing in systems and team capacity is not overhead. It is the product." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "06",
+      title: "Good Lawyer vs Good Firm",
+      framework: "The 4-5 Things",
+      hook: "Have you ever noticed how people always ask 'who is the best lawyer' but never 'which is the best law firm'? Those are two very different questions. A great lawyer inside a bad firm is like a Ferrari with no engine.",
+      body: [
+        { tag: "THING 1", text: "Good operating systems and a capable team give the lawyer back the time and bandwidth to actually be a lawyer. Instead of burning energy on things that do not require a law degree." },
+        { tag: "THING 2", text: "You could have the best trial lawyer in town sitting in an office. But if the firm is not answering the phone, if they're taking on more cases than the team can handle, if nothing is organized, that talent never reaches the client. It is wasted." },
+        { tag: "THING 3", text: "What separates firms is not the lawyer's talent — it's experienced support staff, good case management software, and real operating systems. That's the difference between a firm that handles 350 cases smoothly and one that drowns in 150." },
+        { tag: "THING 4", text: "A great firm ecosystem produces great work product. Great work product produces better outcomes. Better outcomes mean more money in the client's pocket. That is the whole chain. Investing in systems and team capacity is not overhead. It is the product." }
+      ],
+      duration: "~2 min", graphics: 60, language: "EN", status: "Scripted"
+    },
+    {
+      take: "07",
+      title: "Why We Do Content This Way",
+      framework: "Hook > Story > Points",
+      hook: "Most law firm content looks like a hostage video. Here's why ours doesn't.",
+      body: [
+        { tag: "STORY", text: "My marketing director told me to throw away the script. Every time I try to plan it out and script it, he says no and just starts asking me questions until I'm talking. It's his way of figuring out what excites me and what doesn't, what feels real and what feels forced. I have a quote I came up with that I had on my board for 4 years: 'Don't avoid it, get good at it.' I'd been avoiding content for a long time because it's scary. But the discomfort is part of what makes it land. When it feels real, it is because it is real." },
+        { tag: "POINT 1", text: "Gen Z does not trust billboards. They trust content. The next generation doesn't look for lawyers on the side of the highway. They look on Google, TikTok, YouTube." },
+        { tag: "POINT 2", text: "Authentic content beats mass advertising every time. That is exactly why we are here, talking real, not in a TV commercial. The medium is part of the message." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "07",
+      title: "Why We Do Content This Way",
+      framework: "The 8 Mile",
+      hook: "Most law firm content looks like a hostage video. Here's why ours doesn't.",
+      body: [
+        { tag: "COUNTER", text: "People might think a law firm should look polished, scripted, professional on camera. Reading from a teleprompter. Perfect lighting, perfect lines." },
+        { tag: "DISPROVE", text: "Gen Z does not trust billboards. They trust content. The next generation does not look for lawyers on highway signs — they look on Google, TikTok, YouTube. Authentic content beats mass advertising for this audience every time." },
+        { tag: "POINT", text: "That's why my marketing director pushed for this format — no script, no teleprompter, just real. It's been uncomfortable and exciting. I have a quote I lived by for years: 'Don't avoid it, get good at it.' The discomfort is part of what makes it land. When it feels real, it is because it is real. The medium is part of the message." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    },
+    {
+      take: "07",
+      title: "Why We Do Content This Way",
+      framework: "The 4-5 Things",
+      hook: "Most law firm content looks like a hostage video. Here are a few reasons why we do it differently.",
+      body: [
+        { tag: "THING 1", text: "Gen Z does not trust billboards. They trust content. The next generation does not look for lawyers on highway signs — they look on Google, TikTok, YouTube." },
+        { tag: "THING 2", text: "Authentic content beats mass advertising. That's why my marketing director told me to throw away the script. No teleprompter, no rehearsal. Just real." },
+        { tag: "THING 3", text: "It has been uncomfortable and exciting. I have a quote I came up with years ago: 'Don't avoid it, get good at it.' I'd been avoiding content because it's scary. But the discomfort is what makes it land." },
+        { tag: "THING 4", text: "When it feels real, it is because it is real. The medium is part of the message. That is exactly why we're here talking, not in a TV commercial." }
+      ],
+      duration: "~90s", graphics: 45, language: "EN", status: "Scripted"
+    }
+  ];
+
+  const filters = { take: "all", framework: "all", language: "all" };
+
+  function unique(arr) { return [...new Set(arr)]; }
+
+  function buildChips(containerId, key, label, options) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    const all = document.createElement("button");
+    all.className = "chip active";
+    all.textContent = "All";
+    all.dataset.value = "all";
+    all.addEventListener("click", () => setFilter(containerId, key, "all"));
+    container.appendChild(all);
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "chip";
+      btn.textContent = opt;
+      btn.dataset.value = opt;
+      btn.addEventListener("click", () => setFilter(containerId, key, opt));
+      container.appendChild(btn);
+    });
+  }
+
+  function setFilter(containerId, key, value) {
+    filters[key] = value;
+    const container = document.getElementById(containerId);
+    container.querySelectorAll(".chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.value === value);
+    });
+    render();
+  }
+
+  function render() {
+    const list = document.getElementById("take-list");
+    const empty = document.getElementById("empty-state");
+    list.innerHTML = "";
+    let count = 0;
+
+    TAKES.forEach(t => {
+      if (filters.take !== "all" && t.take !== filters.take) return;
+      if (filters.framework !== "all" && t.framework !== filters.framework) return;
+      if (filters.language !== "all" && t.language !== filters.language) return;
+      count++;
+      list.appendChild(renderCard(t));
+    });
+
+    document.getElementById("chip-count").textContent =
+      count + " of " + TAKES.length + " takes";
+    empty.classList.toggle("hidden", count > 0);
+  }
+
+  function renderCard(t) {
+    const card = document.createElement("article");
+    card.className = "take-card";
+
+    const bodyHtml = t.body.map(b =>
+      '<div class="body-section"><span class="tag">' + b.tag + '</span><p>' + escapeHtml(b.text) + '</p></div>'
+    ).join("");
+
+    card.innerHTML = `
+      <div class="take-meta-bar">
+        <div class="left">
+          <span class="take-no">Take ${t.take}</span>
+          <span class="take-framework">${t.framework}</span>
+        </div>
+        <div class="take-status"><span><span class="dot"></span>${t.status}</span></div>
+      </div>
+      <h3>${escapeHtml(t.title)}</h3>
+      <div class="hook-block">
+        <p class="hook-label">Hook / first 3 sec</p>
+        <p>${escapeHtml(t.hook)}</p>
+      </div>
+      <div class="body-block">
+        <p class="body-label">Body</p>
+        ${bodyHtml}
+      </div>
+      <div class="take-foot">
+        <div class="foot-item"><span class="label">Duration</span><span class="value">${t.duration}</span></div>
+        <div class="foot-item"><span class="label">Graphics</span><span class="value">${t.graphics}</span></div>
+        <div class="foot-item"><span class="label">Language</span><span class="value">${t.language}</span></div>
+      </div>
+    `;
+    return card;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  buildChips("chips-take", "take", "Take", unique(TAKES.map(t => t.take)).sort());
+  buildChips("chips-framework", "framework", "Framework", unique(TAKES.map(t => t.framework)));
+  buildChips("chips-language", "language", "Language", unique(TAKES.map(t => t.language)));
+  render();
+</script>
+
+</body>
+</html>
